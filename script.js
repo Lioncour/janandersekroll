@@ -646,7 +646,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 'swimming-dock-sunset.jpg',
                 'sunset-sea-view.jpg',
                 'river-crossing.jpg',
-                'workshop-portrait.jpg'
+                'workshop-portrait.jpg',
+                'motorcycle-autumn-road.jpg',
+                'bar-signs-night.jpg',
+                'scooters-under-overpass.jpg',
+                'sidecar-taxi-night.jpg'
             ]
         }
     };
