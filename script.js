@@ -613,7 +613,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 'mbk-loaded.jpg',
                 'black-mtb-street.jpg',
                 'light-blue-road.jpg',
-                'dbs-silver.jpg'
+                'dbs-silver.jpg',
+                'black-offroad-ex.jpg',
+                'blue-singlespeed.jpg',
+                'hurricane-city-beater.jpg'
             ]
         },
         'my-desk': {
