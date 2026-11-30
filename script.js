@@ -1218,29 +1218,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Webpage favicons: fetch from each page URL, with fallbacks and letter placeholder
-    function faviconSourcesForPage(pageUrl) {
-        const url = new URL(pageUrl);
-        const normalizedUrl = pageUrl.replace(/\/$/, '');
-        const sources = [];
-
-        if (url.pathname && url.pathname !== '/') {
-            sources.push(`${normalizedUrl}/favicon.ico`);
-            sources.push(`${normalizedUrl}/favicon.png`);
-        }
-
-        sources.push(
-            `${url.origin}/favicon.ico`,
-            `${url.origin}/favicon.png`,
-            `https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=${encodeURIComponent(pageUrl)}&size=64`,
-            `https://icon.horse/icon/${encodeURIComponent(pageUrl)}`,
-            `https://icons.duckduckgo.com/ip3/${url.hostname}.ico`,
-            `https://www.google.com/s2/favicons?domain=${url.hostname}&sz=64`
-        );
-
-        return [...new Set(sources)];
-    }
-
+    // Webpage icons are local files (content/webpages/icons), set as src in index.html.
+    // No remote favicon services: they answer with a generic globe instead of failing.
     function showWebpageIconPlaceholder(img) {
         img.style.display = 'none';
         let placeholder = img.nextElementSibling;
@@ -1256,53 +1235,25 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function loadFavicon(img) {
-        const pageUrl = img.getAttribute('data-page-url') || img.closest('a')?.href;
-        if (!pageUrl) return;
-
         img.loading = 'eager';
         img.decoding = 'async';
 
-        const sources = [];
-        const existingSrc = img.getAttribute('src') || '';
-        if (existingSrc.startsWith('content/')) {
-            sources.push(existingSrc);
+        const src = img.getAttribute('src');
+        if (!src) {
+            showWebpageIconPlaceholder(img);
+            return;
         }
-        sources.push(...faviconSourcesForPage(pageUrl));
 
-        const uniqueSources = [...new Set(sources)];
-        let currentIndex = 0;
-
-        const tryNext = () => {
-            if (currentIndex >= uniqueSources.length) {
-                showWebpageIconPlaceholder(img);
-                return;
-            }
-
-            img.onerror = () => {
-                currentIndex += 1;
-                tryNext();
-            };
-
-            img.onload = () => {
-                img.onerror = null;
-                img.style.display = 'block';
-                const placeholder = img.nextElementSibling;
-                if (placeholder && placeholder.classList.contains('webpage-icon-placeholder')) {
-                    placeholder.style.display = 'none';
-                }
-            };
-
-            img.src = uniqueSources[currentIndex];
-        };
-
-        tryNext();
+        img.onerror = () => showWebpageIconPlaceholder(img);
+        if (img.complete && img.naturalWidth === 0) {
+            showWebpageIconPlaceholder(img);
+        }
     }
 
     function loadWebpageFavicons() {
         document.querySelectorAll('.webpage-item-link').forEach((link) => {
             const img = link.querySelector('.webpage-icon');
             if (!img) return;
-            img.setAttribute('data-page-url', link.href);
             loadFavicon(img);
         });
     }
