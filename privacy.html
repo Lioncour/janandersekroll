@@ -77,7 +77,7 @@
     <main class="privacy-container">
         <div class="privacy-header">
             <h1>Privacy Policy for Fylgja</h1>
-            <p>Last Updated: <span id="last-updated-date"></span></p>
+            <p>Last Updated: December 1, 2026</p>
         </div>
 
         <div class="privacy-content">
@@ -89,7 +89,7 @@
 
             <h2>Data Collection</h2>
             <p>
-                <strong>Fylgja does not collect, store, or transmit any personal data or information.</strong>
+                <strong>Fylgja does not collect or transmit any personal data. The data the app uses stays on your device.</strong>
             </p>
             <p>
                 The app operates entirely on your device and does not:
@@ -99,19 +99,30 @@
                 <li>Store any data on external servers</li>
                 <li>Transmit any information to third parties</li>
                 <li>Use analytics or tracking services</li>
-                <li>Access your contacts, location, or other device data</li>
+                <li>Access your contacts, photos, or other personal data on your device</li>
                 <li>Require an internet connection for core functionality</li>
             </ul>
 
+            <h2>Location</h2>
+            <p>
+                While a coverage search is running, Fylgja uses your device's location. On iPhone, this keeps the search running when the screen is locked.
+                When coverage is found, the app saves the GPS position of that spot on your device, so you can open it in a map app later.
+                Location is only used during an active search and is never sent to us or anyone else.
+                You can deny or turn off location access at any time in your device settings; the search then only runs while the screen is on.
+            </p>
+
             <h2>Local Data Storage</h2>
             <p>
-                Any data created or stored by the app (such as user preferences or app-specific content) is stored locally on your device only. 
+                Any data created or stored by the app (such as your settings, your search history, and the GPS positions where coverage was found) is stored locally on your device only. 
                 This data is not accessible to us or any third parties and remains under your control.
             </p>
 
             <h2>Third-Party Services</h2>
             <p>
-                Fylgja does not integrate with any third-party services that collect data. The app does not use advertising networks, 
+                Fylgja does not integrate with any third-party services that collect data.
+                To check whether you have internet access, the app sends an empty request to Google (https://www.google.com/generate_204).
+                It contains no personal data, but as with any internet request, Google's server can see your device's IP address.
+                The app does not use advertising networks,
                 analytics services, or any other data collection mechanisms.
             </p>
 
@@ -151,13 +162,5 @@
         </div>
     </main>
 
-    <script>
-        // Set the current date as the last updated date
-        document.getElementById('last-updated-date').textContent = new Date().toLocaleDateString('en-US', { 
-            year: 'numeric', 
-            month: 'long', 
-            day: 'numeric' 
-        });
-    </script>
 </body>
 </html>
